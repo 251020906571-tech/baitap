@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Car Showroom</title>
+    <style>
+        /* --- RESET & CHỦ ĐỀ CHUNG --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f1115;
+            color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- THANH ĐIỀU HƯỚNG (NAVBAR) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #161920;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff4d4d;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ff4d4d;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4d4d;
+        }
+
+        /* --- HERO SECTION (BANNER) --- */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(15,17,21,1)), 
+                        url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #a0a5b5;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn-explore {
+            background-color: #ff4d4d;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-explore:hover {
+            background-color: #e03434;
+            transform: translateY(-3px);
+        }
+
+        /* --- DANH SÁCH XE (CAR GALLERY) --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #ff4d4d;
+            margin: 10px auto 0;
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- THẺ XE (CAR CARD) --- */
+        .car-card {
+            background-color: #161920;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.2);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.1);
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-brand {
+            font-size: 14px;
+            color: #ff4d4d;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .car-name {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            color: #a0a5b5;
+            font-size: 14px;
+            border-top: 1px solid #262a35;
+            border-bottom: 1px solid #262a35;
+            padding: 10px 0;
+            margin-bottom: 15px;
+        }
+
+        .car-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .car-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00ff66;
+        }
+
+        .btn-view {
+            background-color: transparent;
+            border: 2px solid #ff4d4d;
+            color: #ff4d4d;
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-view:hover {
+            background-color: #ff4d4d;
+            color: #fff;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0a0b0e;
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #161920;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">DRIVE<span>X</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Trang Chủ</a></li>
+            <li><a href="#">Bộ Sưu Tập</a></li>
+            <li><a href="#">Dịch Vụ</a></li>
+            <li><a href="#">Liên Hệ</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Khám Phá Siêu Xe Của Bạn</h1>
+        <p>Trải nghiệm cảm giác lái đỉnh cao với những dòng xe sang trọng và mạnh mẽ nhất thế giới.</p>
+        <a href="#gallery" class="btn-explore">Xem Ngay</a>
+    </header>
+
+    <main class="container" id="gallery">
+        <h2 class="section-title">Mẫu Xe Nổi Bật</h2>
+        
+        <div class="car-grid">
+            
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" alt="Porsche 911">
+                </div>
+                <div class="car-info">
+                    <div class="car-brand">Porsche</div>
+                    <div class="car-name">Porsche 911 Carrera</div>
+                    <div class="car-specs">
+                        <span>3.0L Twin-Turbo</span>
+                        <span>450 HP</span>
+                    </div>
+                    <div class="car-price-row">
+                        <span class="car-price">$114,000</span>
+                        <a href="#" class="btn-view">Chi tiết</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80" alt="Chevrolet Corvette">
+                </div>
+                <div class="car-info">
+                    <div class="car-brand">Chevrolet</div>
+                    <div class="car-name">Corvette Stingray</div>
+                    <div class="car-specs">
+                        <span>6.2L V8</span>
+                        <span>495 HP</span>
+                    </div>
+                    <div class="car-price-row">
+                        <span class="car-price">$68,000</span>
+                        <a href="#" class="btn-view">Chi tiết</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80" alt="Audi R8">
+                </div>
+                <div class="car-info">
+                    <div class="car-brand">Audi</div>
+                    <div class="car-name">Audi R8 V10 Plus</div>
+                    <div class="car-specs">
+                        <span>5.2L V10</span>
+                        <span>610 HP</span>
+                    </div>
+                    <div class="car-price-row">
+                        <span class="car-price">$197,000</span>
+                        <a href="#" class="btn-view">Chi tiết</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>Thiết kế bởi Trung</p>
+    </footer>
+
+</body>
+</html>
